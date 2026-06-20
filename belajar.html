@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi Pembelajaran - AKHIN.GO</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ============================================================
+       Style tambahan khusus halaman belajar.html
+       ============================================================ */
+
+    body {
+      background-color: var(--bg-section);
+    }
+
+    /* ===== HEADER ===== */
+    .belajar-header {
+      background: linear-gradient(135deg, var(--bg-main) 0%, var(--accent) 100%);
+      padding: 30px 0 24px;
+    }
+
+    .belajar-header .header-inner {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .belajar-header h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .belajar-header h1 span { color: var(--primary); }
+
+    .belajar-header p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .btn-kembali {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255,255,255,0.15);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-kembali:hover { background-color: rgba(255,255,255,0.28); }
+
+    /* ===== LAYOUT SIDEBAR + KONTEN ===== */
+    .belajar-layout {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto 60px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      background-color: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: sticky;
+      top: 20px;
+    }
+
+    .sidebar-title {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .bab-list { list-style: none; padding: 10px 0; }
+
+    .bab-item { border-bottom: 1px solid #f0f0f0; }
+    .bab-item:last-child { border-bottom: none; }
+
+    .bab-toggle {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 13px 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .bab-toggle:hover { background-color: var(--bg-section); color: var(--secondary); }
+    .bab-toggle.active { color: var(--secondary); background-color: #e8f8f8; }
+
+    .arrow {
+      font-size: 0.75rem;
+      transition: transform var(--transition);
+    }
+
+    .bab-toggle.active .arrow { transform: rotate(90deg); }
+
+    .subbab-list {
+      display: none;
+      list-style: none;
+      background-color: #f8fafb;
+      padding: 4px 0;
+    }
+
+    .subbab-list.open { display: block; }
+
+    .subbab-link {
+      display: block;
+      padding: 10px 20px 10px 32px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color var(--transition), background-color var(--transition);
+      cursor: pointer;
+    }
+
+    .subbab-link:hover { color: var(--secondary); background-color: #e0f5f5; }
+    .subbab-link.active { color: var(--secondary); font-weight: 600; background-color: #d0f0f0; }
+
+    /* ===== AREA KONTEN ===== */
+    .konten-utama {
+      background-color: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px;
+      min-height: 500px;
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb span { color: var(--secondary); font-weight: 600; }
+
+    .konten-judul {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .konten-subjudul {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--bg-section);
+    }
+
+    /* Sub judul dalam konten */
+    .konten-sub {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .konten-sub::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 22px;
+      background-color: var(--secondary);
+      border-radius: 4px;
+    }
+
+    /* Pemisah */
+    .konten-divider {
+      border: none;
+      border-top: 2px solid var(--bg-section);
+      margin: 30px 0;
+    }
+
+    /* ===== EMBED (iframe Canva / YouTube) ===== */
+    .embed-wrapper {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 56.25%;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(63,69,81,0.16);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background-color: var(--bg-section);
+    }
+
+    .embed-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* Gambar konten */
+    .konten-gambar {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    /* Teks sumber */
+    .konten-sumber {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .konten-sumber a { color: var(--secondary); text-decoration: none; }
+    .konten-sumber a:hover { text-decoration: underline; }
+
+    /* Quiz wrapper */
+    .quiz-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 635px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-wrapper iframe {
+      flex: 1;
+      border: none;
+      border-radius: var(--radius-sm);
+      min-height: 635px;
+    }
+
+    /* ===================================================
+       TOMBOL BUKA GAME GEMINI (pengganti embed)
+       =================================================== */
+
+    /* Card game — tampilan kotak cantik pengganti iframe */
+    .game-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+      margin-bottom: 16px;
+    }
+
+    /* Bagian atas card: banner warna + ikon besar */
+    .game-banner {
+      background: linear-gradient(135deg, var(--bg-main) 0%, var(--secondary) 100%);
+      padding: 40px 30px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dekorasi lingkaran di banner */
+    .game-banner::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50%;
+    }
+
+    .game-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; left: -30px;
+      width: 120px; height: 120px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50%;
+    }
+
+    /* Ikon game besar */
+    .game-icon {
+      font-size: 4rem;
+      margin-bottom: 14px;
+      display: block;
+      position: relative;
+      z-index: 1;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    /* Nama game */
+    .game-banner h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Keterangan singkat di banner */
+    .game-banner p {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Bagian bawah card: info + tombol */
+    .game-body {
+      background-color: var(--bg-card);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .game-info { flex: 1; min-width: 180px; }
+
+    .game-info p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* Label "Game Interaktif" kecil */
+    .game-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #e8f8f8;
+      color: var(--secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* Tombol utama buka game */
+    .btn-main-game {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(45,189,189,0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-main-game:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 28px rgba(45,189,189,0.5);
+    }
+
+    .btn-main-game:active {
+      transform: translateY(-1px) scale(1.01);
+    }
+
+    /* Ikon panah di dalam tombol */
+    .btn-main-game .btn-arrow {
+      font-size: 1.1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-main-game:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Catatan kecil di bawah tombol */
+    .game-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ===== WELCOME BOX ===== */
+    .welcome-box {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .welcome-icon { font-size: 4rem; margin-bottom: 20px; }
+
+    .welcome-box h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .welcome-box p {
+      color: var(--text-muted);
+      max-width: 400px;
+      margin: 0 auto 24px;
+    }
+
+    /* ===== RESPONSIVE MOBILE ===== */
+    @media (max-width: 768px) {
+      .belajar-layout {
+        grid-template-columns: 1fr;
+        width: 95%;
+      }
+
+      .sidebar { position: static; }
+
+      .konten-utama { padding: 24px 18px; }
+
+      .konten-judul { font-size: 1.3rem; }
+
+      .belajar-header h1 { font-size: 1.2rem; }
+
+      .game-body {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-main-game { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="belajar-header">
+    <div class="header-inner">
+      <div>
+        <h1>AKHIN<span>.GO</span> — Materi Pembelajaran</h1>
+        <p>Belajar akhlak secara interaktif dan menyenangkan 🌟</p>
+      </div>
+      <a href="index.html" class="btn-kembali">← Kembali ke Beranda</a>
+    </div>
+  </header>
+
+  <!-- ===== LAYOUT UTAMA ===== -->
+  <div class="belajar-layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-title">📖 Daftar Materi</div>
+      <ul class="bab-list">
+
+        <!-- BAB 1 -->
+        <li class="bab-item">
+          <button class="bab-toggle" onclick="toggleBab(this)">
+            Bab 1: Adab di Rumah <span class="arrow">▶</span>
+          </button>
+          <ul class="subbab-list">
+            <li><a class="subbab-link" onclick="tampilKonten('bab1-1')">1.1 Modul Birrul Walidain</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab1-2')">1.2 Modul Adab terhadap Saudara</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab1-3')">1.3 Video Membantu Ibu</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab1-4')">1.4 Kuis Interaktif</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab1-5')">1.5 🎮 Game Capit Akhlak</a></li>
+          </ul>
+        </li>
+
+        <!-- BAB 2 -->
+        <li class="bab-item">
+          <button class="bab-toggle" onclick="toggleBab(this)">
+            Bab 2: Adab di Sekolah <span class="arrow">▶</span>
+          </button>
+          <ul class="subbab-list">
+            <li><a class="subbab-link" onclick="tampilKonten('bab2-1')">2.1 Modul Menghormati Guru & Teman</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab2-2')">2.2 Video Lagu Guruku Tersayang</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab2-3')">2.3 Video Animasi Sesama Teman</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab2-4')">2.4 Video Akhlak di Kelas</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab2-5')">2.5 🎮 Game Jalan Adab Pelajar</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab2-6')">2.6 🎮 Game Pendekar Akhlak</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab2-7')">2.7 Quiz Adabku di Sekolah</a></li>
+          </ul>
+        </li>
+
+        <!-- BAB 3 -->
+        <li class="bab-item">
+          <button class="bab-toggle" onclick="toggleBab(this)">
+            Bab 3: Adab Lingkungan <span class="arrow">▶</span>
+          </button>
+          <ul class="subbab-list">
+            <li><a class="subbab-link" onclick="tampilKonten('bab3-1')">3.1 Modul Menjaga Kebersihan</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab3-2')">3.2 Modul Menyayangi Hewan</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab3-3')">3.3 Video Inspiratif Kebersihan</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab3-4')">3.4 Video Menjaga Bumi</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab3-5')">3.5 🎮 Quiz Misi Penyelamat Energi</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab3-6')">3.6 🎮 Game Hujan Kebaikan</a></li>
+            <li><a class="subbab-link" onclick="tampilKonten('bab3-7')">3.7 🎮 Ceklis Evaluasi</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </aside>
+
+    <!-- ===== AREA KONTEN ===== -->
+    <main class="konten-utama" id="konten-utama">
+
+      <!-- Halaman selamat datang (default) -->
+      <div class="welcome-box" id="konten-welcome">
+        <div class="welcome-icon">🌟</div>
+        <h2>Selamat Datang di AKHIN.GO!</h2>
+        <p>Pilih bab dan subbab di sebelah kiri untuk mulai belajar akhlak.</p>
+        <img
+          src="https://i.ibb.co.com/VYz8pNzp/Gemini-Generated-Image-63eyvz63eyvz63ey.png"
+          alt="Foto anak muslim muslimah belajar"
+          class="konten-gambar"
+          style="max-height:300px;object-fit:contain;margin-top:20px;"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
+      <!-- =====================================================
+           BAB 1 — ADAB DI RUMAH
+           ===================================================== -->
+
+      <!-- 1.1 Modul Birrul Walidain -->
+      <div class="konten-section" id="konten-bab1-1" style="display:none;">
+        <div class="breadcrumb">Bab 1: Adab di Rumah <span>▶ 1.1 Modul Birrul Walidain</span></div>
+        <h2 class="konten-judul">Modul Birrul Walidain</h2>
+        <p class="konten-subjudul">Membangun pondasi karakter akhlak mulia sejak dini melalui pembiasaan bakti kepada orang tua dan harmoni dalam keluarga.</p>
+
+        <div class="konten-sub">Slide Modul</div>
+        <div class="embed-wrapper">
+          <iframe loading="lazy"
+            src="https://www.canva.com/design/DAHIfZvJW3k/zgTzwATI7xJdB_WDvmghEA/view?embed"
+            allowfullscreen allow="fullscreen">
+          </iframe>
+        </div>
+        <p class="konten-sumber">
+          Sumber: <a href="https://www.canva.com/design/DAHIfZvJW3k/zgTzwATI7xJdB_WDvmghEA/view" target="_blank" rel="noopener">Adab dalam Islam: Harmonis Keluarga Berakhlak Mulia</a> oleh Khotimah Ummu Ishaq
+        </p>
+      </div>
+
+      <!-- 1.2 Modul Adab terhadap Saudara -->
+      <div class="konten-section" id="konten-bab1-2" style="display:none;">
+        <div class="breadcrumb">Bab 1: Adab di Rumah <span>▶ 1.2 Modul Adab terhadap Saudara</span></div>
+        <h2 class="konten-judul">Modul Adab terhadap Saudara</h2>
+        <p class="konten-subjudul">Memahami pentingnya kasih sayang dan adab dalam hubungan persaudaraan di rumah.</p>
+
+        <div class="konten-sub">Slide Modul</div>
+        <div class="embed-wrapper">
+          <iframe loading="lazy"
+            src="https://www.canva.com/design/DAHI2jqQf-8/JZf2a5Mp6IxlVek58EhQlg/view?embed"
+            allowfullscreen allow="fullscreen">
+          </iframe>
+        </div>
+        <p class="konten-sumber">
+          Sumber: <a href="https://www.canva.com/design/DAHI2jqQf-8/JZf2a5Mp6IxlVek58EhQlg/view" target="_blank" rel="noopener">Yellow Colorful Bright The Importance of Education Presentation</a> oleh violenita viola
+        </p>
+      </div>
+
+      <!-- 1.3 Video Membantu Ibu -->
+      <div class="konten-section" id="konten-bab1-3" style="display:none;">
+        <div class="breadcrumb">Bab 1: Adab di Rumah <span>▶ 1.3 Video Membantu Ibu di Rumah</span></div>
+        <h2 class="konten-judul">Video Membantu Ibu di Rumah</h2>
+        <p class="konten-subjudul">Tonton video inspiratif tentang bakti anak kepada ibu dan kegiatan membantu di rumah.</p>
+
+        <div class="konten-sub">Video 1</div>
+        <div class="embed-wrapper">
+          <iframe src="https://www.youtube.com/embed/BQmIxT_9FmM" allowfullscreen title="Video Membantu Ibu 1"></iframe>
+        </div>
+
+        <hr class="konten-divider"/>
+
+        <div class="konten-sub">Video 2</div>
+        <div class="embed-wrapper">
+          <iframe src="https://www.youtube.com/embed/fymYOpdV0AM" allowfullscreen title="Video Membantu Ibu 2"></iframe>
+        </div>
+      </div>
+
+      <!-- 1.4 Kuis Interaktif -->
+      <div class="konten-section" id="konten-bab1-4" style="display:none;">
+        <div class="breadcrumb">Bab 1: Adab di Rumah <span>▶ 1.4 Kuis Interaktif</span></div>
+        <h2 class="konten-judul">Kuis Interaktif — Adab di Rumah</h2>
+        <p class="konten-subjudul">Uji pemahamanmu dengan kuis seru berikut ini!</p>
+
+        <div class="quiz-wrapper">
+          <iframe
+            src="https://wayground.com/embed/quiz/69f4094d5b383768820f966e"
+            title="Kuis Adab di Rumah - Wayground"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="konten-sumber">
+          <a href="https://wayground.com/admin?source=embedFrame" target="_blank" rel="noopener">Explore more at Wayground.</a>
+        </p>
+      </div>
+
+      <!-- 1.5 Game Capit Akhlak (Gemini — tombol buka tab baru) -->
+      <div class="konten-section" id="konten-bab1-5" style="display:none;">
+        <div class="breadcrumb">Bab 1: Adab di Rumah <span>▶ 1.5 Game Capit Akhlak</span></div>
+        <h2 class="konten-judul">Game Capit Akhlak</h2>
+        <p class="konten-subjudul">Main game seru sambil belajar nilai-nilai akhlak yang baik bersama AKHIN.GO!</p>
+
+        <!-- Tombol game pengganti embed -->
+        <div class="game-card">
+          <div class="game-banner">
+            <span class="game-icon">🦾</span>
+            <h3>Game Capit Akhlak</h3>
+            <p>Tangkap perilaku baik, hindari yang buruk!</p>
+          </div>
+          <div class="game-body">
+            <div class="game-info">
+              <div class="game-label">🎮 Game Interaktif</div>
+              <p>Game seru berbasis web yang mengajakmu memilih dan menangkap perilaku akhlak terpuji. Mainkan di browser dan cetak skor terbaikmu!</p>
+              <p class="game-note">🔗 Game akan terbuka di tab baru</p>
+            </div>
+            <div>
+              <a href="https://gemini.google.com/share/e4d6ebd0877c" target="_blank" rel="noopener" class="btn-main-game">
+                Mainkan Sekarang <span class="btn-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           BAB 2 — ADAB DI SEKOLAH
+           ===================================================== -->
+
+      <!-- 2.1 Modul Menghormati Guru & Teman -->
+      <div class="konten-section" id="konten-bab2-1" style="display:none;">
+        <div class="breadcrumb">Bab 2: Adab di Sekolah <span>▶ 2.1 Modul Menghormati Guru & Teman</span></div>
+        <h2 class="konten-judul">Modul Menghormati Guru & Menyayangi Teman</h2>
+        <p class="konten-subjudul">Fokus pada pengembangan kecerdasan sosial, empati terhadap teman sebaya, serta tata krama dan rasa hormat kepada pendidik.</p>
+
+        <div class="konten-sub">Slide Modul</div>
+        <div class="embed-wrapper">
+          <iframe loading="lazy"
+            src="https://www.canva.com/design/DAHJ7VLgLrg/2nEqat3VIXzd7v6rvGcKKg/view?embed"
+            allowfullscreen allow="fullscreen">
+          </iframe>
+        </div>
+        <p class="konten-sumber">
+          Sumber: <a href="https://www.canva.com/design/DAHJ7VLgLrg/2nEqat3VIXzd7v6rvGcKKg/view" target="_blank" rel="noopener">Menghormati-Guru-and-Menyayangi-Teman</a> oleh Aisyah Nur (Isnath)
+        </p>
+      </div>
+
+      <!-- 2.2 Video Lagu Guruku Tersayang -->
+      <div class="konten-section" id="konten-bab2-2" style="display:none;">
+        <div class="breadcrumb">Bab 2: Adab di Sekolah <span>▶ 2.2 Video Lagu Guruku Tersayang</span></div>
+        <h2 class="konten-judul">Video Lagu Guruku Tersayang</h2>
+        <p class="konten-subjudul">Nikmati lagu inspiratif tentang rasa hormat dan kasih sayang kepada guru.</p>
+        <div class="embed-wrapper">
+          <iframe src="https://www.youtube.com/embed/QevJlyk5GfE" allowfullscreen title="Lagu Guruku Tersayang"></iframe>
+        </div>
+      </div>
+
+      <!-- 2.3 Video Animasi Sesama Teman -->
+      <div class="konten-section" id="konten-bab2-3" style="display:none;">
+        <div class="breadcrumb">Bab 2: Adab di Sekolah <span>▶ 2.3 Video Animasi Sesama Teman</span></div>
+        <h2 class="konten-judul">Video Animasi Adab Sesama Teman</h2>
+        <p class="konten-subjudul">Tonton animasi tentang cara bersikap baik kepada teman di sekolah.</p>
+        <div class="embed-wrapper">
+          <iframe src="https://www.youtube.com/embed/re7uZisvFwo" allowfullscreen title="Animasi Sesama Teman"></iframe>
+        </div>
+      </div>
+
+      <!-- 2.4 Video Akhlak di Kelas -->
+      <div class="konten-section" id="konten-bab2-4" style="display:none;">
+        <div class="breadcrumb">Bab 2: Adab di Sekolah <span>▶ 2.4 Video Akhlak di Kelas</span></div>
+        <h2 class="konten-judul">Video Akhlak di Kelas</h2>
+        <p class="konten-subjudul">Belajar bagaimana bersikap santun dan tertib di dalam kelas.</p>
+        <div class="embed-wrapper">
+          <iframe src="https://www.youtube.com/embed/k8KHpfxOUfM" allowfullscreen title="Akhlak di Kelas"></iframe>
+        </div>
+      </div>
+
+      <!-- 2.5 Game Jalan Adab Pelajar (Gemini — tombol buka tab baru) -->
+      <div class="konten-section" id="konten-bab2-5" style="display:none;">
+        <div class="breadcrumb">Bab 2: Adab di Sekolah <span>▶ 2.5 Game Jalan Adab Pelajar</span></div>
+        <h2 class="konten-judul">Game Jalan Adab Pelajar</h2>
+        <p class="konten-subjudul">Ikuti petualangan seru sambil mempraktikkan adab sebagai pelajar yang baik!</p>
+
+        <div class="game-card">
+          <div class="game-banner">
+            <span class="game-icon">🏫</span>
+            <h3>Jalan Adab Pelajar</h3>
+            <p>Jalani hari sebagai pelajar berakhlak mulia!</p>
+          </div>
+          <div class="game-body">
+            <div class="game-info">
+              <div class="game-label">🎮 Game Interaktif</div>
+              <p>Petualangan seru di lingkungan sekolah! Buat keputusan yang tepat, tunjukkan adabmu kepada guru dan teman, serta raih poin kebaikan sebanyak mungkin.</p>
+              <p class="game-note">🔗 Game akan terbuka di tab baru</p>
+            </div>
+            <div>
+              <a href="https://gemini.google.com/share/3e02628a8c04" target="_blank" rel="noopener" class="btn-main-game">
+                Mainkan Sekarang <span class="btn-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.6 Game Pendekar Akhlak (Gemini — tombol buka tab baru) -->
+      <div class="konten-section" id="konten-bab2-6" style="display:none;">
+        <div class="breadcrumb">Bab 2: Adab di Sekolah <span>▶ 2.6 Game Pendekar Akhlak</span></div>
+        <h2 class="konten-judul">Game Pendekar Akhlak</h2>
+        <p class="konten-subjudul">Jadilah pendekar akhlak dan tunjukkan perilaku terbaikmu di sekolah!</p>
+
+        <div class="game-card">
+          <div class="game-banner">
+            <span class="game-icon">⚔️</span>
+            <h3>Pendekar Akhlak</h3>
+            <p>Kalahkan tantangan dengan kekuatan akhlak!</p>
+          </div>
+          <div class="game-body">
+            <div class="game-info">
+              <div class="game-label">🎮 Game Interaktif</div>
+              <p>Jadilah pendekar yang menggunakan kebaikan sebagai senjata! Hadapi berbagai tantangan sosial dan buktikan bahwa akhlak mulia adalah kekuatan terbesar.</p>
+              <p class="game-note">🔗 Game akan terbuka di tab baru</p>
+            </div>
+            <div>
+              <a href="https://gemini.google.com/share/085f39db065a" target="_blank" rel="noopener" class="btn-main-game">
+                Mainkan Sekarang <span class="btn-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.7 Quiz Adabku di Sekolah -->
+      <div class="konten-section" id="konten-bab2-7" style="display:none;">
+        <div class="breadcrumb">Bab 2: Adab di Sekolah <span>▶ 2.7 Quiz Adabku di Sekolah</span></div>
+        <h2 class="konten-judul">Quiz Adabku di Sekolah</h2>
+        <p class="konten-subjudul">Uji pengetahuanmu tentang adab di lingkungan sekolah!</p>
+        <div class="embed-wrapper">
+          <iframe src="https://quiz.zep.us/id/play/6P4LNV" allowfullscreen title="Quiz Adabku di Sekolah"></iframe>
+        </div>
+        <p class="konten-sumber">
+          Jika quiz tidak tampil, <a href="https://quiz.zep.us/id/play/6P4LNV" target="_blank" rel="noopener">klik di sini untuk membuka di tab baru</a>.
+        </p>
+      </div>
+
+      <!-- =====================================================
+           BAB 3 — ADAB LINGKUNGAN
+           ===================================================== -->
+
+      <!-- 3.1 Modul Menjaga Kebersihan -->
+      <div class="konten-section" id="konten-bab3-1" style="display:none;">
+        <div class="breadcrumb">Bab 3: Adab Lingkungan <span>▶ 3.1 Modul Menjaga Kebersihan</span></div>
+        <h2 class="konten-judul">Modul Menjaga Kebersihan</h2>
+        <p class="konten-subjudul">Menanamkan rasa tanggung jawab dan kepedulian terhadap kebersihan lingkungan sekitar.</p>
+
+        <div class="konten-sub">Slide Modul</div>
+        <div class="embed-wrapper">
+          <iframe loading="lazy"
+            src="https://www.canva.com/design/DAHJRR-Cfm8/fi-u2YFHwjBd-jeh5wrsJQ/view?embed"
+            allowfullscreen allow="fullscreen">
+          </iframe>
+        </div>
+        <p class="konten-sumber">
+          Sumber: <a href="https://www.canva.com/design/DAHJRR-Cfm8/fi-u2YFHwjBd-jeh5wrsJQ/view" target="_blank" rel="noopener">Adab Lingkungan</a> oleh violenita viola
+        </p>
+      </div>
+
+      <!-- 3.2 Modul Menyayangi Hewan -->
+      <div class="konten-section" id="konten-bab3-2" style="display:none;">
+        <div class="breadcrumb">Bab 3: Adab Lingkungan <span>▶ 3.2 Modul Menyayangi Hewan</span></div>
+        <h2 class="konten-judul">Modul Menyayangi Hewan</h2>
+        <p class="konten-subjudul">Menumbuhkan kasih sayang terhadap sesama makhluk ciptaan Allah, termasuk hewan di sekitar kita.</p>
+
+        <div class="konten-sub">Slide Modul</div>
+        <div class="embed-wrapper">
+          <iframe loading="lazy"
+            src="https://www.canva.com/design/DAHJRuus-jU/Qf3BsYfCnUgI5PHE5_k8NQ/view?embed"
+            allowfullscreen allow="fullscreen">
+          </iframe>
+        </div>
+        <p class="konten-sumber">
+          Sumber: <a href="https://www.canva.com/design/DAHJRuus-jU/Qf3BsYfCnUgI5PHE5_k8NQ/view" target="_blank" rel="noopener">Adab Lingkungan</a> oleh violenita viola
+        </p>
+      </div>
+
+      <!-- 3.3 Video Inspiratif Kebersihan -->
+      <div class="konten-section" id="konten-bab3-3" style="display:none;">
+        <div class="breadcrumb">Bab 3: Adab Lingkungan <span>▶ 3.3 Video Inspiratif Menjaga Kebersihan</span></div>
+        <h2 class="konten-judul">Video Inspiratif Menjaga Kebersihan</h2>
+        <p class="konten-subjudul">Saksikan aksi nyata menjaga kebersihan yang bisa kamu tiru sehari-hari.</p>
+        <div class="embed-wrapper">
+          <iframe src="https://www.youtube.com/embed/7Yx3zQOAn_c" allowfullscreen title="Video Menjaga Kebersihan"></iframe>
+        </div>
+      </div>
+
+      <!-- 3.4 Video Menjaga Bumi -->
+      <div class="konten-section" id="konten-bab3-4" style="display:none;">
+        <div class="breadcrumb">Bab 3: Adab Lingkungan <span>▶ 3.4 Video Menjaga Bumi dari Kerusakan</span></div>
+        <h2 class="konten-judul">Video Menjaga Bumi dari Kerusakan</h2>
+        <p class="konten-subjudul">Pelajari cara kita sebagai khalifah di bumi untuk menjaga dan merawat lingkungan.</p>
+        <div class="embed-wrapper">
+          <iframe src="https://www.youtube.com/embed/8BEzuDzyT3o" allowfullscreen title="Video Menjaga Bumi"></iframe>
+        </div>
+      </div>
+
+      <!-- 3.5 Quiz Misi Penyelamat Energi (Gemini — tombol buka tab baru) -->
+      <div class="konten-section" id="konten-bab3-5" style="display:none;">
+        <div class="breadcrumb">Bab 3: Adab Lingkungan <span>▶ 3.5 Quiz Misi Penyelamat Energi Kebaikan</span></div>
+        <h2 class="konten-judul">Quiz Misi Penyelamat Energi Kebaikan</h2>
+        <p class="konten-subjudul">Selesaikan misi seru dan buktikan kamu adalah penyelamat lingkungan sejati!</p>
+
+        <div class="game-card">
+          <div class="game-banner">
+            <span class="game-icon">⚡</span>
+            <h3>Misi Penyelamat Energi Kebaikan</h3>
+            <p>Selamatkan bumi dengan energi kebaikanmu!</p>
+          </div>
+          <div class="game-body">
+            <div class="game-info">
+              <div class="game-label">🧩 Quiz Interaktif</div>
+              <p>Emban misi luar biasa sebagai penyelamat energi kebaikan! Jawab pertanyaan dengan benar dan tunjukkan komitmenmu menjaga kelestarian bumi ciptaan Allah.</p>
+              <p class="game-note">🔗 Quiz akan terbuka di tab baru</p>
+            </div>
+            <div>
+              <a href="https://gemini.google.com/share/696cebc6298e" target="_blank" rel="noopener" class="btn-main-game">
+                Mulai Misi <span class="btn-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.6 Game Hujan Kebaikan (Gemini — tombol buka tab baru) -->
+      <div class="konten-section" id="konten-bab3-6" style="display:none;">
+        <div class="breadcrumb">Bab 3: Adab Lingkungan <span>▶ 3.6 Game Hujan Kebaikan</span></div>
+        <h2 class="konten-judul">Game Hujan Kebaikan</h2>
+        <p class="konten-subjudul">Tangkap hujan kebaikan dan sebarkan kebaikan untuk lingkungan!</p>
+
+        <div class="game-card">
+          <div class="game-banner">
+            <span class="game-icon">🌧️</span>
+            <h3>Hujan Kebaikan</h3>
+            <p>Tangkap setiap tetes kebaikan untuk lingkungan!</p>
+          </div>
+          <div class="game-body">
+            <div class="game-info">
+              <div class="game-label">🎮 Game Interaktif</div>
+              <p>Hujan kebaikan turun dari langit — tangkaplah sebanyak mungkin! Game seru yang mengajarkanmu bahwa setiap kebaikan kecil kepada lingkungan sangatlah berarti.</p>
+              <p class="game-note">🔗 Game akan terbuka di tab baru</p>
+            </div>
+            <div>
+              <a href="https://gemini.google.com/share/db87b509de60" target="_blank" rel="noopener" class="btn-main-game">
+                Mainkan Sekarang <span class="btn-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.7 Ceklis Evaluasi (Gemini — tombol buka tab baru) -->
+      <div class="konten-section" id="konten-bab3-7" style="display:none;">
+        <div class="breadcrumb">Bab 3: Adab Lingkungan <span>▶ 3.7 Ceklis Evaluasi Diri</span></div>
+        <h2 class="konten-judul">Ceklis Evaluasi Diri</h2>
+        <p class="konten-subjudul">Evaluasi sudah sejauh mana kamu mempraktikkan adab lingkungan dalam kehidupan sehari-hari.</p>
+
+        <div class="game-card">
+          <div class="game-banner">
+            <span class="game-icon">✅</span>
+            <h3>Ceklis Evaluasi Adabku</h3>
+            <p>Ukur dan refleksikan akhlakmu hari ini!</p>
+          </div>
+          <div class="game-body">
+            <div class="game-info">
+              <div class="game-label">📋 Evaluasi Diri</div>
+              <p>Sudahkah kamu menjaga kebersihan, menyayangi hewan, dan merawat lingkungan hari ini? Isi ceklis ini dengan jujur dan jadikan sebagai pengingat harianmu.</p>
+              <p class="game-note">🔗 Ceklis akan terbuka di tab baru</p>
+            </div>
+            <div>
+              <a href="https://gemini.google.com/share/72318535a78e" target="_blank" rel="noopener" class="btn-main-game">
+                Isi Ceklis <span class="btn-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+  <!-- Akhir layout belajar -->
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    /* ============================================================
+       JavaScript halaman belajar.html
+       ============================================================ */
+
+    /* Buka/tutup bab di sidebar */
+    function toggleBab(btn) {
+      const subbabList = btn.nextElementSibling;
+      subbabList.classList.toggle('open');
+      btn.classList.toggle('active');
+    }
+
+    /* Tampilkan konten subbab yang dipilih */
+    function tampilKonten(idSubbab) {
+      // Sembunyikan welcome box
+      document.getElementById('konten-welcome').style.display = 'none';
+
+      // Sembunyikan semua konten section
+      document.querySelectorAll('.konten-section').forEach(function(el) {
+        el.style.display = 'none';
+      });
+
+      // Hapus class aktif dari semua link subbab
+      document.querySelectorAll('.subbab-link').forEach(function(link) {
+        link.classList.remove('active');
+      });
+
+      // Tampilkan konten yang dipilih
+      const target = document.getElementById('konten-' + idSubbab);
+      if (target) target.style.display = 'block';
+
+      // Tandai link yang aktif
+      const activeLink = document.querySelector('[onclick="tampilKonten(\'' + idSubbab + '\')"]');
+      if (activeLink) activeLink.classList.add('active');
+
+      // Di mobile: scroll ke konten
+      if (window.innerWidth < 768) {
+        document.getElementById('konten-utama').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  </script>
+
+</body>
+</html>

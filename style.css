@@ -1,0 +1,858 @@
+/* ============================================================
+   AKHIN.GO - style.css
+   File CSS utama untuk landing page AKHIN GO
+   
+   PETUNJUK UNTUK MAHASISWA:
+   Ubah nilai warna di bagian :root di bawah ini untuk
+   mengganti tema warna seluruh website sekaligus.
+   ============================================================ */
+
+/* ===== VARIABEL WARNA (ganti di sini untuk mengubah tema) ===== */
+:root {
+  /* Warna utama (Baby Blue) */
+  --primary: #89CFF0;
+
+  /* Warna sekunder (Tosca) */
+  --secondary: #2DBDBD;
+
+  /* Warna aksen (Steel Blue) */
+  --accent: #4682B4;
+
+  /* Warna background utama (Denim) */
+  --bg-main: #1560BD;
+
+  /* Warna background section / card (Abu muda) */
+  --bg-section: #f0f4f8;
+
+  /* Warna card (putih bersih) */
+  --bg-card: #ffffff;
+
+  /* Warna teks utama (Putih) */
+  --text-main: #ffffff;
+
+  /* Warna teks gelap (untuk section terang) */
+  --text-dark: #1a2a3a;
+
+  /* Warna teks sekunder (Light Blue) */
+  --text-secondary: #ADD8E6;
+
+  /* Warna teks abu (untuk deskripsi di card) */
+  --text-muted: #555f6d;
+
+  /* Efek bayangan ringan */
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.18);
+
+  /* Border radius (kelengkungan sudut) */
+  --radius: 14px;
+  --radius-sm: 8px;
+
+  /* Transisi halus */
+  --transition: 0.3s ease;
+
+  /* Lebar maksimal konten */
+  --max-width: 1100px;
+}
+
+/* ===== RESET DAN BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* Membuat scroll halus */
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-section);
+  color: var(--text-dark);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* ===== CONTAINER (pembungkus konten agar tidak terlalu lebar) ===== */
+.container {
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* ===== SECTION UMUM ===== */
+.section {
+  padding: 80px 0;
+}
+
+/* Header section (judul + deskripsi di tengah) */
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 50px auto;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 12px 0 16px;
+  line-height: 1.3;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* Badge kecil di atas judul section */
+.section-badge {
+  display: inline-block;
+  background-color: var(--primary);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+}
+
+.section-badge.light {
+  background-color: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+/* ===== GAMBAR FALLBACK (jika gambar gagal dimuat) ===== */
+.img-fallback {
+  background-color: #c8d8e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-fallback::after {
+  content: "📷 Gambar belum ditambahkan";
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ===== TOMBOL (BUTTON) ===== */
+.btn {
+  display: inline-block;
+  padding: 13px 30px;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--secondary);
+  color: #fff;
+  border-color: var(--secondary);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-color: var(--text-secondary);
+}
+
+.btn-outline:hover {
+  background-color: var(--text-secondary);
+  color: var(--bg-main);
+  transform: translateY(-2px);
+}
+
+.btn-light {
+  background-color: #fff;
+  color: var(--accent);
+  border-color: #fff;
+}
+
+.btn-light:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.btn-large {
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  border-radius: var(--radius);
+}
+
+/* ===== KARTU UMUM ===== */
+.card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 30px 24px;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ===== GRID 3 KOLOM ===== */
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ===== GRID 4 KOLOM ===== */
+.cards-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* ===== ANIMASI FADE IN (saat scroll) ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: transparent;
+  transition: background-color var(--transition), box-shadow var(--transition);
+  padding: 16px 0;
+}
+
+/* Navbar berubah saat discroll */
+.navbar.scrolled {
+  background-color: var(--bg-main);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  padding: 10px 0;
+}
+
+.nav-container {
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo navbar */
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.nav-logo span {
+  color: var(--primary);
+}
+
+/* Daftar menu */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+}
+
+.nav-link {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-link:hover {
+  background-color: rgba(255,255,255,0.15);
+  color: var(--primary);
+}
+
+/* Tombol hamburger (hidden di desktop) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background-color: var(--text-main);
+  border-radius: 3px;
+  transition: all var(--transition);
+}
+
+/* Animasi hamburger saat aktif */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 6px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -6px);
+}
+
+
+/* ============================================================
+   SECTION HERO
+   ============================================================ */
+.hero {
+  background: linear-gradient(135deg, var(--bg-main) 0%, var(--accent) 100%);
+  padding-top: 120px;
+  padding-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dekorasi lingkaran di background hero */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 350px;
+  height: 350px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 60px;
+  left: -60px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+
+/* Layout 2 kolom di hero */
+.hero-container {
+  width: 90%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Badge kecil di hero */
+.hero-badge {
+  display: inline-block;
+  background-color: rgba(255,255,255,0.15);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+/* Judul besar hero */
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.1;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.hero-title span {
+  color: var(--primary);
+}
+
+/* Tagline hero */
+.hero-tagline {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 14px;
+  font-style: italic;
+}
+
+/* Deskripsi hero */
+.hero-desc {
+  color: rgba(255,255,255,0.85);
+  font-size: 1rem;
+  margin-bottom: 30px;
+  max-width: 480px;
+}
+
+/* Grup tombol hero */
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Wrapper gambar hero (dengan efek border) */
+.hero-img-wrapper {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  border: 3px solid rgba(255,255,255,0.15);
+  aspect-ratio: 4/3;
+  background-color: rgba(255,255,255,0.1);
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Gelombang dekoratif di bawah hero */
+.hero-wave {
+  line-height: 0;
+  margin-top: 0;
+}
+
+.hero-wave svg {
+  display: block;
+  width: 100%;
+}
+
+
+/* ============================================================
+   SECTION MASALAH
+   ============================================================ */
+.masalah {
+  background-color: var(--bg-section);
+}
+
+.masalah-card {
+  text-align: center;
+  border-top: 4px solid var(--primary);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.masalah-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.masalah-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+
+/* ============================================================
+   SECTION SOLUSI
+   ============================================================ */
+.solusi {
+  background-color: #fff;
+}
+
+/* Layout 2 kolom di solusi */
+.solusi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.solusi-text .section-badge {
+  margin-bottom: 16px;
+}
+
+.solusi-text h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 12px 0 16px;
+  line-height: 1.35;
+}
+
+.solusi-lead {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.solusi-text p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* Daftar manfaat dengan centang */
+.manfaat-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.manfaat-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text-dark);
+  font-size: 0.98rem;
+}
+
+/* Ikon centang */
+.check {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: var(--secondary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* Gambar solusi */
+.solusi-img-wrapper {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-hover);
+  aspect-ratio: 1/1;
+  background-color: var(--bg-section);
+}
+
+.solusi-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* ============================================================
+   SECTION FITUR
+   ============================================================ */
+.fitur {
+  background-color: var(--bg-section);
+}
+
+.fitur-card {
+  border-bottom: 4px solid var(--secondary);
+}
+
+/* Ikon fitur (emoji besar) */
+.fitur-icon {
+  font-size: 2.8rem;
+  margin-bottom: 14px;
+}
+
+.fitur-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.fitur-card p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+
+/* ============================================================
+   SECTION AKSES PRODUK
+   ============================================================ */
+.akses {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--bg-main) 100%);
+  padding: 80px 0;
+}
+
+.akses-box {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.akses-box h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 14px 0 16px;
+}
+
+.akses-box p {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.05rem;
+  margin-bottom: 30px;
+}
+
+
+/* ============================================================
+   SECTION TIM
+   ============================================================ */
+.tim {
+  background-color: var(--bg-section);
+}
+
+/* Grid anggota tim (3 kolom) */
+.tim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tim-card {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+/* Wrapper foto profil bulat */
+.tim-foto-wrapper {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 16px auto;
+  border: 3px solid var(--primary);
+  background-color: var(--bg-section);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+.tim-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top; /* Fokus ke wajah */
+  display: block;
+}
+
+.tim-card h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.tim-role {
+  color: var(--secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  text-align: center;
+  padding: 50px 0 30px;
+}
+
+.footer-logo {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.footer-logo span {
+  color: var(--primary);
+}
+
+.footer-kelas {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.footer-tagline {
+  max-width: 500px;
+  margin: 0 auto 20px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.footer-copy {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.82rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+}
+
+
+/* ============================================================
+   RESPONSIVE - TABLET (lebar < 900px)
+   ============================================================ */
+@media (max-width: 900px) {
+  /* Grid 4 kolom jadi 2 kolom */
+  .cards-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Grid tim jadi 2 kolom */
+  .tim-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Hero title lebih kecil */
+  .hero-title {
+    font-size: 2.8rem;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE - MOBILE (lebar < 640px)
+   ============================================================ */
+@media (max-width: 640px) {
+  /* Hero menjadi 1 kolom */
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-bottom: 40px;
+  }
+
+  .hero-text {
+    order: 1;
+  }
+
+  .hero-image {
+    order: 2;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-desc {
+    margin: 0 auto 24px;
+  }
+
+  /* Grid 3 kolom jadi 1 kolom */
+  .cards-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Grid 4 kolom jadi 1 kolom */
+  .cards-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Solusi jadi 1 kolom */
+  .solusi-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  /* Tim jadi 1 kolom */
+  .tim-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section header judulnya lebih kecil */
+  .section-header h2 {
+    font-size: 1.6rem;
+  }
+
+  /* Tampilkan hamburger di mobile */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Menu mobile tersembunyi, muncul saat aktif */
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-main);
+    flex-direction: column;
+    padding: 16px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-menu li {
+    text-align: center;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+
+  /* Posisi navbar relatif di mobile agar menu muncul di bawahnya */
+  .navbar {
+    position: fixed;
+    background-color: var(--bg-main);
+  }
+
+  /* Padding atas untuk kompensasi navbar mobile */
+  .hero {
+    padding-top: 90px;
+  }
+}
